@@ -67,7 +67,14 @@ export async function getDocs(): Promise<DocData[]> {
 
 export async function getDocsInCategories(): Promise<DocCategory[]> {
     const docs = await getDocs();
-    let res: DocCategory[] = [];
+    let res: DocCategory[] = [
+        // Desired order
+        {
+            "name": "info",
+            docs: []
+        }
+    ];
+
     let otherDocs: DocData[] = []
 
     function add(category: string, doc: DocData) {
