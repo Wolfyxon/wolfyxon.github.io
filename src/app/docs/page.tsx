@@ -6,7 +6,7 @@ import ArticlePage from "@/layouts/ArticlePage/ArticlePage";
 import Page from "@/layouts/Page";
 
 import { capitalize } from "@/util/string";
-import { getDocsInCategories } from "./docs";
+import { arrayHasVisibleDocs, getDocsInCategories } from "./docs";
 
 import "./style.css";
 
@@ -51,6 +51,10 @@ export default async function DocsHomePage() {
                 <div id="doc-list">
                     {
                         categorizedDocs.map((category) => {
+                            if(!arrayHasVisibleDocs(category.docs)) {
+                                return;
+                            }
+
                             return (
                             <Fragment key={category.name}>
                             

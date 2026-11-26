@@ -109,3 +109,13 @@ export async function getDocsInCategories(): Promise<DocCategory[]> {
 export async function getDocBySlug(slug: string[]): Promise<DocData> {
     return parseDoc(`${DOCS_PATH}/${slug.join("/")}.md`);
 }
+
+export function arrayHasVisibleDocs(docs: DocData[]): boolean {
+    for(const doc of docs) {
+        if(!doc.hidden) {
+            return true;
+        }
+    }
+
+    return false;
+}
