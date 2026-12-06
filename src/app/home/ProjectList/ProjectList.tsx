@@ -41,12 +41,13 @@ export default function ProjectList() {
                 }}
             />
 
-            <Project 
-                title="Bateria"
-                description="Minimal, but powerful and universal battery discharge monitor for Linux, written in C."
-                thumbnail="/assets/img/home/projectThumbnails/bateria.webp"
+            <Project
+                title="Sleeper"
+                description="Highly customizable Linux inactivity manager that won't turn off your screen if you're watching a video."
+                thumbnail="/assets/img/home/projectThumbnails/sleeper.webp"
                 links={{
-                    "Project page": "https://github.com/Wolfyxon/bateria"
+                    "Project page": "https://github.com/Wolfyxon/sleeper",
+                    "Downloads": "https://github.com/wolfyxon/sleeper/releases/latest"
                 }}
             />
 
@@ -58,7 +59,17 @@ export default function ProjectList() {
                     "Project page": "https://github.com/Wolfyxon/lockguy"
                 }}
             />
+            
+            <Project
+                title="Bateria"
+                description="Minimal, but powerful and universal battery discharge monitor for Linux, written in C."
+                thumbnail="/assets/img/home/projectThumbnails/bateria.webp"
+                links={{
+                    "Project page": "https://github.com/Wolfyxon/bateria"
+                }}
+            />
 
+            {/*
             <Project 
                 title="XShadowBind"
                 description="A Linux X11 key binder that doesn't steal window focus and works in menus."
@@ -66,7 +77,7 @@ export default function ProjectList() {
                 links={{
                     "Project page": "https://github.com/Wolfyxon/xshadowbind"
                 }}
-            />
+            />*/}
 
             <Project 
                 title="SongWrap"
