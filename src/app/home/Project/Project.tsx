@@ -9,6 +9,8 @@ export type ProjectProps = {
 };
 
 export default function Project(props: ProjectProps) {
+    const thumbnailElm = <img className="project-thumbnail" src={props.thumbnail} alt="Thumbnail"/>    
+
     return (
         <div className="project">
             <div className="project-text">
@@ -26,13 +28,22 @@ export default function Project(props: ProjectProps) {
                     {props.children}
                 </div>
             </div>
-            <a 
-                className="project-thumbnail-container"
-                href={Object.entries(props.links)[0][1]}
-                target="_blank"
-            >
-                <img className="project-thumbnail" src={props.thumbnail} alt="Thumbnail"/>      
-            </a>   
+
+            {
+                props.links[0]
+                ?
+                    <a 
+                        className="project-thumbnail-container"
+                        href={Object.entries(props.links)[0][1]}
+                        target="_blank"
+                    >
+                        {thumbnailElm}
+                    </a>   
+                :
+                <div className="project-thumbnail-container">
+                    {thumbnailElm}
+                </div>
+            }
         </div>
     )
 }
