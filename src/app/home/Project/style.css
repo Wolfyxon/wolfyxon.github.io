@@ -8,7 +8,8 @@
     min-width: 45vw;
     min-height: 200px;
     border-radius: 5px;
-    border-left: 5px var(--color1) solid;
+    border-left: 5px var(--color6) solid;
+    border-right: 5px var(--color6) solid;
 }
 
 .project::after {
