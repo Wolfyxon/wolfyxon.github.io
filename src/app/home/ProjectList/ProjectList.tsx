@@ -53,16 +53,16 @@ export default function ProjectList() {
 
             <Project 
                 title="Lockguy"
-                description="Simple, classical lockscreen for Linux. Written in C."
+                description="Simple lockscreen for Linux with a classic familiar look. Doesn't take 'simple' as being just flashing colors."
                 thumbnail="/assets/img/home/projectThumbnails/lockguy.webp"
                 links={{
                     "Project page": "https://github.com/Wolfyxon/lockguy"
                 }}
             />
-            
+
             <Project
                 title="Bateria"
-                description="Minimal, but powerful and universal battery discharge monitor for Linux, written in C."
+                description="Universal battery discharge monitor for Linux. Used to perform actions and alert you when your battery level drops."
                 thumbnail="/assets/img/home/projectThumbnails/bateria.webp"
                 links={{
                     "Project page": "https://github.com/Wolfyxon/bateria"
