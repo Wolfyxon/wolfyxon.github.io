@@ -30,7 +30,7 @@ export default function Project(props: ProjectProps) {
             </div>
 
             {
-                props.links[0]
+                (props.links && Object.entries(props.links)[0] !== undefined)
                 ?
                     <a 
                         className="project-thumbnail-container"
