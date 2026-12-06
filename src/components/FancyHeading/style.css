@@ -1,6 +1,6 @@
 .fancy-h {
     /* border-right: rgba(255, 255, 255, 0.1) solid 10px; */
-    background: var(--color1-gradient);
+    background: var(--color1);
     width: 70%;
     padding-top: 15px;
     padding-bottom: 15px;
