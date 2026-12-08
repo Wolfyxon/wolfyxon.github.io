@@ -148,7 +148,7 @@ export default function ArtPageClient() {
             className={zoomed ? "zoomed" : ""}
         >
             <div id="drawing-view-meta-container">
-                <ImageButton img="/assets/img/icons/google/info.svg" />
+                <ImageButton img="/assets/img/icons/google/info.svg" className="flat" />
                 <div id="drawing-view-meta">
                     <h1>{lastDrawing?.title}</h1>
                     <p id="drawing-view-meta-date">{(() => {
@@ -173,6 +173,7 @@ export default function ArtPageClient() {
             <ImageButton 
                 img="/assets/img/icons/google/x.svg"
                 id="drawing-view-close"
+                className="flat"
                 ariaLabel="Close"
                 onClick={closeView}
             />

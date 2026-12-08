@@ -91,6 +91,12 @@ input[type="submit"]:active:not(:disabled)
     transition: 0.3s;
 }
 
+button.flat,
+input[type="submit"].flat {
+    background: none;
+    border: none;
+}
+
 /* --== Text inputs ==-- */
 
 input[type="text"],
