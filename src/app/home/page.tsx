@@ -75,15 +75,15 @@ export default function HomePage() {
           <div id="people-list">
               <Person 
                 name="KaroleusPL" 
-                description="Experienced artist, musician and beginner game developer. Also my best friend."
+                description="Experienced musician, artist and beginner game developer. Also my best friend."
                 thumbnail="/assets/img/people/karoleus_pl.webp"
                 website="https://karoleuspl.github.io"
                 >
                 
                 <SocialBadge site={websites.youtube} link="@KaroleusPL" />
-                <SocialBadge site={websites.x} link="KaroleusPL" />
-                <SocialBadge site={websites.soundcloud} link="karoleus-PL" />
+                <SocialBadge site={websites.spotify} link="3ZwdBLVOdjFpk0knPOcbam" />
                 <SocialBadge site={websites.github} link="karoleuspl" />
+                <SocialBadge site={websites.x} link="KaroleusPL" />
                 <SocialBadge site={websites.deviantart} link="karoleusyt" />
               </Person>
 
