@@ -33,10 +33,6 @@ export default function Badge(props: {
                 sel.containsNode(labelRef.current!) || 
                 sel.containsNode(imgfRef.current!)
             );
-
-            if(nowSelected) {
-                console.log("hey!")
-            }
             
             setSelected(nowSelected);
         });
