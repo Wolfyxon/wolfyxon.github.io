@@ -60,6 +60,10 @@ export function condiClass(classConditions: Record<string, any>) {
     let res = "";
 
     for(const [cls, condition] of Object.entries(classConditions)) {
+        if(cls == "") {
+            continue;
+        }
+
         if(condition) {
             if(res != "") {
                 res += " ";
