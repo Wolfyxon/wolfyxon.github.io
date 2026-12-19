@@ -17,6 +17,11 @@ export const websites: {[id: string]: WebsiteData} = {
         name: "YouTube",
         icon: "youtube.svg"
     },
+    "spotify": {
+        url: "open.spotify.com/artist",
+        name: "Spotify",
+        icon: "spotify.svg"
+    },
     "soundcloud": {
         url: "soundcloud.com",
         name: "SoundCloud",
