@@ -46,8 +46,7 @@ export default function ProjectList() {
                 description="Highly customizable Linux inactivity manager that won't turn off your screen if you're watching a video."
                 thumbnail="/assets/img/home/projectThumbnails/sleeper.webp"
                 links={{
-                    "Project page": "https://github.com/Wolfyxon/sleeper",
-                    "Downloads": "https://github.com/wolfyxon/sleeper/releases/latest"
+                    "Project page": "https://github.com/Wolfyxon/sleeper"
                 }}
             />
 
