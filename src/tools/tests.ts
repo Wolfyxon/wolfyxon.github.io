@@ -1,9 +1,12 @@
-import * as fs from "fs";
+import * as fs from "node:fs";
+import * as assert from "node:assert";
+
 import { toKebabCase } from "@/util/string";
 import { parseMarkdownYaml, YAMLData } from "@/util/mdyaml";
 import { DRAWINGS } from "@/app/art/drawingData";
 import { exit } from "process";
 import { cryptoUtil } from "@/util/crypto";
+import { condiClass } from "@/util/dom";
 
 type TestResult = boolean | undefined | void
 type TestFunction = (() => TestResult) | (() => Promise<TestResult>);
@@ -217,4 +220,15 @@ addTest("cryptoStr", async () => {
     if(decrypted != input) {
         throw "String mismatch";
     }
+});
+
+addTest("condiClass", () => {
+    const cls = condiClass({
+        "hello": true,
+        "bye": false,
+        "thing": false,
+        "yay": true
+    });
+
+    assert.equal(cls, "hello yay")
 });
