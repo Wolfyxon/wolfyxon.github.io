@@ -41,7 +41,9 @@
     transition: 0.2s;
 }
 
-.badge:hover .badge-label {
+.badge:hover .badge-label,
+.badge.selected .badge-label
+{
     top: 100%;
     opacity: 1;
     transition: 0.2s;
