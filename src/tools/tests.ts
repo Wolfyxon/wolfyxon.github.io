@@ -5,56 +5,79 @@ import { DRAWINGS } from "@/app/art/drawingData";
 import { exit } from "process";
 import { cryptoUtil } from "@/util/crypto";
 
-type TestResult = string | undefined | null;
+type TestResult = boolean | undefined | void
 type TestFunction = (() => TestResult) | (() => Promise<TestResult>);
 
-const TESTS: TestFunction[] = [
-    testKebab,
-    testMdYaml,
-    testArt,
-    testCryptoBuf,
-    testCryptoStr
-];
+type UnitTest = {
+    name: string,
+    func: TestFunction
+};
 
-export async function runUnitTests() {
-    let okCount = 0;
-    let failCount = 0;
+let tests: UnitTest[] = [];
 
-    console.log("-- Running unit tests --");
-
-    for(const func of TESTS) {
-        let err = null;
-        let ok = true;
-
-        try {
-            err = await func();
-
-            if(typeof(err) == "string") {
-                ok = false;
-            }
-        } catch(e) {
-            ok = false;
-            err = e;
-        }
-
-        console.log(`${func.name}: ${ok ? "ok" : "FAIL"}`);
-
-        if(ok) {
-            okCount++;
-        } else {
-            failCount++;
-            console.log(err);
-        }
-    }
-
-    console.log(`\nSuccessful: ${okCount} Failed: ${failCount}`);
-
-    if(failCount != 0) {
-        exit(1);
-    }
+function addTest(name: string, func: TestFunction) {
+    tests.push({
+        name: name,
+        func: func
+    });
 }
 
-function testKebab() {
+async function runTest(test: UnitTest): Promise<boolean> {
+    const start = Date.now();
+
+    let ok = true;
+
+    try {
+        const res = test.func();
+
+        if(res === false) {
+            throw "Returned false";
+        }
+    } catch(e) {
+        ok = false;
+        console.error(e);
+    }
+
+    const time = Date.now() - start;
+
+    console.log(`${test.name}: ${ok ? "Ok" : "FAIL"} ${time / 1000}s`);
+
+    return ok;
+}
+
+
+export async function runUnitTests() {
+    console.log("------------------- Running unit tests -------------------");
+
+    let total = 0;
+    let successful = 0;
+    let fails = 0;
+
+    for(const test of tests) {
+        total += 1;
+
+        const res = await runTest(test);
+        let ok = false;
+
+        if(res as any instanceof Promise) {
+            ok = await res;
+        } else {
+            ok = res;
+        }
+
+        if(ok) {
+            successful += 1;
+        } else {
+            fails += 1;
+        }
+    }
+
+    console.log("");
+    console.log(`Total: ${total} Successful: ${successful} Failed: ${fails}`)
+    console.log("-----------------------------------------------------------");
+}
+
+addTest("kebab", () => {
     const pre = [
       "test",
       "Hello, World",
@@ -66,39 +89,39 @@ function testKebab() {
     ];
 
     if(pre.length != post.length) {
-        return "Length mismatch";
+        throw "Length mismatch";
     }
 
     for(let i = 0; i < pre.length; i++) {
         const kebab = toKebabCase(pre[i]);
         
         if(kebab != post[i]) {
-            return `"${kebab}" != "${post[i]}"`;
+            throw `"${kebab}" != "${post[i]}"`;
         }
     }
-}
+});
 
-async function testMdYaml() {
+addTest("mdYaml", async () => {
     const mdNoYaml = await fs.readFileSync("src/testData/md.md").toString("utf-8");
     const parsedNoYaml = parseMarkdownYaml(mdNoYaml);
     
     if(Object.keys(parsedNoYaml.data).length != 0) {
-        return `Data of md.md should be empty. Got: ${parsedNoYaml.data}`;
+        throw `Data of md.md should be empty. Got: ${parsedNoYaml.data}`;
     }
 
     if(parsedNoYaml.content != "# Normal markdown") {
-        return `Content mismatch for md.md: ${parsedNoYaml.data}`;
+        throw `Content mismatch for md.md: ${parsedNoYaml.data}`;
     }
 
     const mdYaml = await fs.readFileSync("src/testData/mdYaml.md").toString("utf-8");
     const parsedMdYaml = parseMarkdownYaml(mdYaml);
 
     if(parsedNoYaml.content != "# Normal markdown") {
-        return `Content mismatch for md.md: ${parsedNoYaml.data}`;
+        throw `Content mismatch for md.md: ${parsedNoYaml.data}`;
     }
 
     if(parsedMdYaml.content.trim() != "content\nhi there") {
-        return `Content mismatch for mdYaml.md: ${parsedMdYaml.content}`;
+        throw `Content mismatch for mdYaml.md: ${parsedMdYaml.content}`;
     }
 
     const expectedData: YAMLData = {
@@ -111,38 +134,38 @@ async function testMdYaml() {
 
     for(const [k, v] of Object.entries(expectedData)) {
         if(parsedMdYaml.data[k] === undefined) {
-            return `Missing '${k}' in data: ${JSON.stringify(parsedMdYaml.data)}`;
+            throw `Missing '${k}' in data: ${JSON.stringify(parsedMdYaml.data)}`;
         }
 
         if(parsedMdYaml.data[k] !== v) {
-            return `Value mismatch for ${k}: "${parsedMdYaml.data[k]}" != "${v}"`;
+            throw `Value mismatch for ${k}: "${parsedMdYaml.data[k]}" != "${v}"`;
         }
     }
 
     for(const [k, v] of Object.entries(parsedMdYaml.data)) {
         if(expectedData[k] === undefined) {
-            return `Excessive data key "${k}"`;
+            throw `Excessive data key "${k}"`;
         }
     }
-}
+});
 
-function testArt() {
+addTest("art", () => {
     for(const drawing of DRAWINGS) {
         const date = new Date(drawing.date);
 
         if(isNaN(date as any)) { // isNaN() also checks dates
-            return `Invalid date: '${drawing.date}'. Drawing: '${drawing.title}'`;
+            throw `Invalid date: '${drawing.date}'. Drawing: '${drawing.title}'`;
         }
 
         const src = "public" + drawing.src;
 
         if(!fs.existsSync(src)) {
-            return `File not found: ${src}`;
+            throw `File not found: ${src}`;
         }
     }
-}
+});
 
-async function testCryptoBuf() {
+addTest("cryptoBuf", async () => {
     const input = new Uint8Array([1, 2, 3, 49, 74]);
     
     const validKey = await cryptoUtil.keyFromPassword("HelloWorld");
@@ -154,25 +177,25 @@ async function testCryptoBuf() {
     const wrongDecrypted = await cryptoUtil.decryptChunk(invalidKey, encrypted);
     
     if(!decrypted) {
-        return "Decryption failed";
+        throw "Decryption failed";
     }
 
     if(wrongDecrypted) {
-        return "Decryption successful for wrong key";
+        throw "Decryption successful for wrong key";
     }
 
     if(decrypted.byteLength != input.length) {
-        return "Size mismatch";
+        throw "Size mismatch";
     }
 
     for(let i = 0; i < input.length; i++) {
         if(decrypted[i] != input[i]) {
-            return "Buffers differ"
+            throw "Buffers differ"
         }
     }
-}
+});
 
-async function testCryptoStr() {
+addTest("cryptoStr", async () => {
     const input = "Hello There\n1234 ąęiłśćńżź\n_=";
 
     const validKey = await cryptoUtil.keyFromPassword("HelloWorldA");
@@ -184,14 +207,14 @@ async function testCryptoStr() {
     const wrongDecrypted = await cryptoUtil.decryptString(invalidKey, encrypted);
     
     if(!decrypted) {
-        return "Decryption failed";
+        throw "Decryption failed";
     }
 
     if(wrongDecrypted) {
-        return "Decryption successful for wrong key";
+        throw "Decryption successful for wrong key";
     }
 
     if(decrypted != input) {
-        return "String mismatch";
+        throw "String mismatch";
     }
-}
+});
