@@ -7,6 +7,7 @@ import { DRAWINGS } from "@/app/art/drawingData";
 import { exit } from "process";
 import { cryptoUtil } from "@/util/crypto";
 import { condiClass } from "@/util/dom";
+import { getEmailAsync } from "@/components/ProtectedEmail";
 
 type TestResult = boolean | undefined | void
 type TestFunction = (() => TestResult) | (() => Promise<TestResult>);
@@ -231,4 +232,16 @@ addTest("condiClass", () => {
     });
 
     assert.equal(cls, "hello yay")
+});
+
+addTest("email", async () => {
+   const res = await getEmailAsync();
+   
+   if(!res) {
+       throw "Decryption failed";
+   }
+
+   if(!res.includes("@") || !res.includes(".")) {
+       throw "Invalid email";
+   }
 });
