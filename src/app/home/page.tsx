@@ -48,7 +48,7 @@ export default function HomePage() {
                   <div id="socials">
                       <SocialBadge site={websites.github} link="Wolfyxon" />
                       <SocialBadge site={websites.youtube} link="@Wolfyxon" />
-                      <SocialBadge site={websites.soundcloud} link="Wolfyxon" />
+                      {/*<SocialBadge site={websites.soundcloud} link="Wolfyxon" />*/}
                       <SocialBadge site={websites.discord} link="RztUGCK" />
                   </div>
               </div>
