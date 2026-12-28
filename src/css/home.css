@@ -91,21 +91,10 @@
 #socials {
     border-radius: 20px;
     width: 60%;
-    height: 2vw;
     background: var(--panel-dark-gradient);
-    padding: 1%;
+    padding: 5px;
+    font-size: 50%;
 }
-
-#socials a {
-    display: inline-block;
-    height: 100%;
-    width: 2.5vw;
-    text-align: center;
-    transition: 0.1s;
-    margin-right: 10px;
-    user-select: none;
-}
-
 
 @media all and (orientation: portrait) {
     #socials {
@@ -114,9 +103,9 @@
         margin-right: auto;
     }
     
-    #socials a {
+    /*#socials a {
         width: 6vw;
-    }
+    }*/
 }
 
 #socials a > img {
@@ -192,26 +181,11 @@
 }
 
 .person-links {
-    width: 50%;
     padding: 1%;
-    height: 3vh;
     border-radius: 10px;
-    background-color: var(--panel);
-}
+    background: var(--panel-very-dark);
+    font-size: 50%;
 
-.person-links > * {
-    margin-right: 3%;
-    height: 100%;
-    display: inline-block;
-    transition: 0.1s;
-}
-.person-links > *:hover {
-    opacity: 0.8;
-    transition: 0.1s;
-}
-
-.person-links > * > img {
-    height: 100%;
 }
 
 @media all and (orientation: portrait) {
