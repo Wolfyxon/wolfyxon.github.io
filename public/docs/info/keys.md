@@ -120,7 +120,7 @@ gpg --output <encrypted file name> --encrypt --receipent <their email> <file to 
 ```
 For example:
 ```
-gpg --output encrypted_message.txt.gpg --encrypt --receipent wolfyxon@gmail.com secret_message.txt
+gpg --output encrypted_message.txt.gpg --encrypt --recipient wolfyxon secret_message.txt
 ```
 
 You can also use [the encryption page](/tools/pgp) on this site.
@@ -158,7 +158,7 @@ gpg --refresh-keys --keyserver=<keyserver domain name> <fingerprint or email>
 ```
 Example:
 ```
-gpg --refresh-keys --keyserver=keys.openpgp.org wolfyxon@gmail.com
+gpg --refresh-keys --keyserver=keys.openpgp.org C7DEC0D8D576792F078FB90BFCF9C691B23E1DFC
 ```
 
 If you see in the output that it's revoked, it is revoked.
@@ -174,7 +174,7 @@ gpg --list-key <fingerprint or email>
 ```
 Example:
 ```
-gpg --list-key wolfyxon@gmail.com
+gpg --list-key wolfyxon
 ```
 
 ## Applying a revocation

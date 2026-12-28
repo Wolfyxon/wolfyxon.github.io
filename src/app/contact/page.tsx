@@ -7,6 +7,7 @@ import { DISCORD_INVITE } from "@/globalData";
 
 import { Metadata } from "next";
 import FileContent from "@/components/FileContent";
+import ProtectedEmailLink from "@/components/ProtectedEmail";
 
 export const metadata: Metadata = {
     title: "Contact",
@@ -24,7 +25,7 @@ export default function ContactPage() {
                     <li>
                         Discord server: <TextLink>{DISCORD_INVITE}</TextLink> | <a href="https://discord.gg/2EBxwVpQGb">[backup link]</a>
                     </li>
-                    <li>Email: <MailLink>wolfyxon@gmail.com</MailLink></li>
+                    <li>Email: <ProtectedEmailLink/></li>
                 </ul>
                 
                 <h2 id="non-preferred">Non preferred</h2>

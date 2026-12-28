@@ -1,7 +1,9 @@
+
 import { ReactNode } from "react";
 import { DISCORD_INVITE } from "@/globalData";
 
 import "./Footer.css";
+import ProtectedEmailLink from "@/components/ProtectedEmail";
 
 export default function Footer() {
     return (    
@@ -25,7 +27,7 @@ export default function Footer() {
                 </Column>
 
                 <Column title="Contact">
-                    <a href="mailto:wolfyxon@gmail.com" translate="no">wolfyxon@gmail.com</a>
+                    <ProtectedEmailLink/>
                     <a href={DISCORD_INVITE}>Discord</a>
                     <a href="/assets/pgp.txt">PGP key</a>
                 </Column>
