@@ -1,5 +1,5 @@
 {
-  "lastUpdate": "2026-12-06",
+  "lastUpdate": "2026-12-28",
   "userAgents": [
     "AGI Agent",
     "AI2Bot",
@@ -34,6 +34,7 @@
     "ChatGLM-Spider",
     "ChatGPT Agent",
     "ChatGPT-User",
+    "ClarityBot",
     "Claude-Agent",
     "Claude-Code",
     "Claude-SearchBot",
@@ -71,6 +72,7 @@
     "FacebookBot",
     "Factset_spyderbot",
     "FirecrawlAgent",
+    "FreeSerpAIBot",
     "FriendlyCrawler",
     "GPTBot",
     "GeistHaus-PageFetcher",
@@ -152,6 +154,7 @@
     "QwenBot",
     "Reflectionbot",
     "SBIntuitionsBot",
+    "Scout",
     "Scrapy",
     "ScryBot",
     "SemrushBot-OCOB",
@@ -162,6 +165,7 @@
     "Sofya-User",
     "SofyaBot",
     "Spider",
+    "SunriseTranscriptionReach",
     "TavilyBot",
     "Terra Cotta",
     "TerraCotta",
