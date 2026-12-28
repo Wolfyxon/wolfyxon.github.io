@@ -4,10 +4,9 @@ import * as assert from "node:assert";
 import { toKebabCase } from "@/util/string";
 import { parseMarkdownYaml, YAMLData } from "@/util/mdyaml";
 import { DRAWINGS } from "@/app/art/drawingData";
-import { exit } from "process";
 import { cryptoUtil } from "@/util/crypto";
 import { condiClass } from "@/util/dom";
-import { getEmailAsync } from "@/components/ProtectedEmail";
+import { getEmailAsync } from "@/data/protectedEmail";
 
 type TestResult = boolean | undefined | void
 type TestFunction = (() => TestResult) | (() => Promise<TestResult>);

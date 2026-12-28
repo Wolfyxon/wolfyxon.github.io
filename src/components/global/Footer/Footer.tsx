@@ -3,7 +3,7 @@ import { ReactNode } from "react";
 import { DISCORD_INVITE } from "@/globalData";
 
 import "./Footer.css";
-import ProtectedEmailLink from "@/components/ProtectedEmail";
+import ProtectedEmailLink from "@/components/ProtectedEmailComponent";
 
 export default function Footer() {
     return (    

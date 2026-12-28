@@ -7,7 +7,7 @@ import { DISCORD_INVITE } from "@/globalData";
 
 import { Metadata } from "next";
 import FileContent from "@/components/FileContent";
-import ProtectedEmailLink from "@/components/ProtectedEmail";
+import ProtectedEmailLink from "@/components/ProtectedEmailComponent";
 
 export const metadata: Metadata = {
     title: "Contact",
