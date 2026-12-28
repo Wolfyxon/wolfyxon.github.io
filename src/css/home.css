@@ -98,14 +98,9 @@
 
 @media all and (orientation: portrait) {
     #socials {
-        height: 4vw;
         margin-left: auto;
         margin-right: auto;
     }
-    
-    /*#socials a {
-        width: 6vw;
-    }*/
 }
 
 #socials a > img {
